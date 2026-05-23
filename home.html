@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Shop</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  background: #934761;
+}
+
+/* ANIMATED BACKGROUND */
+body::before{
+  content:"";
+  position:absolute;
+  width:300%;
+  height:300%;
+  background: radial-gradient(circle,#934761,#ff4b2b,#1a1a2e);
+  animation: move 8s linear infinite;
+  z-index:-1;
+  filter: blur(80px);
+}
+
+@keyframes move{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(-20%,10%);}
+  100%{transform:translate(0,0);}
+}
+
+/* CENTER BOX */
+.box{
+  text-align:center;
+  color:white;
+}
+
+/* TITLE */
+.box h1{
+  font-size:40px;
+  margin-bottom:15px;
+  letter-spacing:2px;
+}
+
+.box p{
+  opacity:0.8;
+  margin-bottom:30px;
+}
+
+/* BUTTON */
+.btn{
+  padding:18px 50px;
+  font-size:18px;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  color:white;
+  background: linear-gradient(90deg,#ff416c,#ff4b2b);
+  box-shadow:0 15px 40px rgba(255,75,43,0.5);
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+/* glow effect */
+.btn::after{
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background: rgba(255,255,255,0.2);
+  transform: rotate(45deg);
+  transition:0.5s;
+}
+
+.btn:hover::after{
+  left:100%;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+  <h1>PREMIUM CAPS STORE</h1>
+  <p>Best quality caps in Morocco 🔥</p>
+
+  <button class="btn" onclick="shopNow()">
+    SHOP NOW
+  </button>
+</div>
+
+<script>
+function shopNow(){
+  window.location.href = "./index.html";
+}
+</script>
+
+</body>
+</html>

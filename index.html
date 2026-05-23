@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Parallax + Shop</title>
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+body{
+  height:300vh;
+  background:#934761;
+  overflow-x:hidden;
+}
+
+/* ===== HERO ===== */
+.scene{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.bg{
+  position:absolute;
+  width:800px;
+  height:800px;
+  background:radial-gradient(circle, rgba(164,164,164,0.08), transparent 70%);
+  filter:blur(100px);
+}
+
+.hero-card{
+  position:absolute;
+  width:380px;
+}
+
+.hero-card img{
+  width:100%;
+  filter:drop-shadow(0 40px 60px rgba(0,0,0,0.6));
+}
+
+.hero-title{
+  position:absolute;
+  font-size:90px;
+  font-weight:900;
+  letter-spacing:12px;
+  mix-blend-mode:difference;
+}
+
+.hero-sub{
+  position:absolute;
+  bottom:120px;
+  opacity:0.6;
+  letter-spacing:5px;
+}
+
+/* ===== SHOP ===== */
+.shop{
+   width:100%;
+  padding:40px;
+  margin-top:120vh;
+  position:absolute;
+  top:120vh;
+}
+
+/* GRID */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:20px;
+}
+
+@media (max-width:1200px){
+  .cards{ grid-template-columns:repeat(3, 1fr); }
+}
+
+@media (max-width:768px){
+  .cards{ grid-template-columns:repeat(2, 1fr); }
+}
+
+@media (max-width:480px){
+  .cards{ grid-template-columns:repeat(1, 1fr); }
+}
+
+/* ===== NEW MODERN CARDS ===== */
+.shop-card{
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  transition: 0.35s ease;
+  position: relative;
+}
+
+.shop-card:hover{
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+}
+
+.shop-card img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+  transition:0.4s ease;
+}
+
+.shop-card:hover img{
+  transform: scale(1.08);
+}
+
+.info{
+  padding:16px;
+}
+
+.name{
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:6px;
+  color:#222;
+}
+
+.price{
+  display:inline-block;
+  background:#111;
+  color:#fff;
+  padding:5px 10px;
+  border-radius:50px;
+  font-size:13px;
+  margin-bottom:10px;
+}
+
+button{
+  width:100%;
+  padding:11px;
+  border:none;
+  background: linear-gradient(135deg,#111,#333);
+  color:#fff;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+  position: relative;
+  overflow:hidden;
+}
+
+button:hover{
+  background: linear-gradient(135deg,#27ae60,#2ecc71);
+  transform: scale(1.02);
+}
+
+.footer {
+  background: linear-gradient(135deg, #ed82e9, #111827);
+  color: #e5e7eb;
+  padding: 60px 20px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+}
+
+.col h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.col h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.col p {
+  color: #9ca3af;
+  line-height: 1.6;
+}
+
+.col a {
+  display: block;
+  color: #9ca3af;
+  text-decoration: none;
+  margin: 6px 0;
+  transition: 0.3s;
+}
+
+.col a:hover {
+  color: #429892;
+  transform: translateX(6px);
+}
+
+.bottom {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 15px;
+  border-top: 1px solid #374151;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="scene">
+
+  <div class="bg" id="bg"></div>
+
+  <h1 class="hero-title" id="title">SUPER CUP</h1>
+
+  <div class="hero-card" id="card">
+    <img src="cap_no_bg (1).png">
+  </div>
+
+  <div class="hero-sub" id="sub">street fashion</div>
+
+</div>
+
+<!-- SHOP -->
+<div class="shop">
+  <div class="cards">
+
+    <!-- CARD -->
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/d6/90/40/d690405c9bb163c1324e4ca2e34c8712.jpg">
+      <div class="info">
+        <div class="name">Street-Cap</div>
+        <div class="price">$1200</div>
+        <button onclick="openProduct('Street-Cap', 1200, 'https://i.pinimg.com/736x/d6/90/40/d690405c9bb163c1324e4ca2e34c8712.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/1200x/24/3c/d4/243cd4e15c6d3b7c2f60b779d65b1ef9.jpg">
+      <div class="info">
+        <div class="name">Bleu-Cap</div>
+        <div class="price">$800</div>
+        <button onclick="openProduct('Bleu-Cap', 800, 'https://i.pinimg.com/1200x/24/3c/d4/243cd4e15c6d3b7c2f60b779d65b1ef9.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/1200x/72/9d/cc/729dccd45f5beeaa52bf0d9b60751c7a.jpg">
+      <div class="info">
+        <div class="name">Famply-Cap</div>
+        <div class="price">$950</div>
+         <button onclick="openProduct('Famply-Cap',950, 'https://i.pinimg.com/1200x/72/9d/cc/729dccd45f5beeaa52bf0d9b60751c7a.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/15/fa/cb/15facbd54bb0fb3c55a40736aea0d273.jpg">
+      <div class="info">
+        <div class="name">Black-Famply</div>
+        <div class="price">$1500</div>
+         <button onclick="openProduct('Black-Famply', 1500, 'https://i.pinimg.com/736x/15/fa/cb/15facbd54bb0fb3c55a40736aea0d273.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/44/b5/64/44b5649361c508e9f5ac68c499424d6e.jpg">
+      <div class="info">
+        <div class="name">Black-Spider-Cap</div>
+        <div class="price">$400</div>
+        <button onclick="openProduct('Black-Spider-Cap', 400, 'https://i.pinimg.com/736x/44/b5/64/44b5649361c508e9f5ac68c499424d6e.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/1200x/7d/91/73/7d917301d645c741ddc3cc293b561133.jpg">
+      <div class="info">
+        <div class="name">Compton-Cap</div>
+        <div class="price">$700</div>
+        <button onclick="openProduct('Compton-Cap', 700, 'https://i.pinimg.com/1200x/7d/91/73/7d917301d645c741ddc3cc293b561133.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/6e/d6/f6/6ed6f62acdb927c03da2141187a2fc3b.jpg">
+      <div class="info">
+        <div class="name">Street-Cap</div>
+        <div class="price">$400</div>
+        <button onclick="openProduct(' Street-Cap', 400, 'https://i.pinimg.com/736x/6e/d6/f6/6ed6f62acdb927c03da2141187a2fc3b.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/04/3e/34/043e344fadf6be9d04f7d3c4162a7d48.jpg">
+      <div class="info">
+        <div class="name">Black-Cap</div>
+        <div class="price">$30</div>
+         <button onclick="openProduct('Black-Cap', 30, 'https://i.pinimg.com/736x/04/3e/34/043e344fadf6be9d04f7d3c4162a7d48.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/1200x/40/4b/16/404b16918c4a4111c3599474daeac757.jpg">
+      <div class="info">
+        <div class="name">Racing-Cap</div>
+        <div class="price">$990</div>
+         <button onclick="openProduct('Racing-Cap', 990, 'https://i.pinimg.com/1200x/40/4b/16/404b16918c4a4111c3599474daeac757.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/73/02/ff/7302ff667ca5ec1883a3f021df85ea0c.jpg">
+      <div class="info">
+        <div class="name">MotorSport-Cap</div>
+        <div class="price">$40</div>
+        <button onclick="openProduct('MotorSport-Cap', 40, 'https://i.pinimg.com/1200x/40/4b/16/404b16918c4a4111c3599474daeac757.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/c9/e4/16/c9e41667815dc2e5b9a5e31d11634605.jpg">
+      <div class="info">
+        <div class="name">Milawauke-Cap</div>
+        <div class="price">$40</div>
+        <button onclick="openProduct('Milawauke-Cap', 40, 'https://i.pinimg.com/736x/c9/e4/16/c9e41667815dc2e5b9a5e31d11634605.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/1200x/87/20/2a/87202a925e49f6e8c98f9d002fc93391.jpg">
+      <div class="info">
+        <div class="name">New Era-Cap</div>
+        <div class="price">$800</div>
+       <button onclick="openProduct('New Era-Cap', 800, 'https://i.pinimg.com/1200x/87/20/2a/87202a925e49f6e8c98f9d002fc93391.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/ad/8a/17/ad8a172b5de803c2630a123a2fbd80dd.jpg">
+      <div class="info">
+        <div class="name">New Era-Cap</div>
+        <div class="price">$600</div>
+        <button onclick="openProduct('New Era-Cap', 600, 'https://i.pinimg.com/736x/ad/8a/17/ad8a172b5de803c2630a123a2fbd80dd.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/f0/b0/ce/f0b0ce6af7f8d286a88b7b1127a5b8e5.jpg">
+      <div class="info">
+        <div class="name">B-cap</div>
+        <div class="price">$70</div>
+        <button onclick="openProduct('B-cap', 70, 'https://i.pinimg.com/736x/f0/b0/ce/f0b0ce6af7f8d286a88b7b1127a5b8e5.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/02/db/2d/02db2d3f9e28fb8fcaa6e591238d3fce.jpg">
+      <div class="info">
+        <div class="name">New Era-Cap</div>
+        <div class="price">$700</div>
+         <button onclick="openProduct('New Era-Cap', 700, 'https://i.pinimg.com/736x/02/db/2d/02db2d3f9e28fb8fcaa6e591238d3fce.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/8e/68/68/8e6868c2480030e17060bf23689e73cf.jpg">
+      <div class="info">
+        <div class="name">New Era-Cap</div>
+        <div class="price">$900</div>
+        <button onclick="openProduct('New Era-Cap', 900, 'https://i.pinimg.com/736x/8e/68/68/8e6868c2480030e17060bf23689e73cf.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/1200x/7b/0d/8f/7b0d8fde9530f43e4a69acb9eca1395d.jpg">
+      <div class="info">
+        <div class="name">P-cap</div>
+        <div class="price">$70</div>
+        <button onclick="openProduct('P-cap', 70, 'https://i.pinimg.com/1200x/7b/0d/8f/7b0d8fde9530f43e4a69acb9eca1395d.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/9c/2f/21/9c2f2162e444284025779cc4b30b9837.jpg">
+      <div class="info">
+        <div class="name">Raiders-Cap</div>
+        <div class="price">$900</div>
+         <button onclick="openProduct('Raiders-Cap', 900, 'https://i.pinimg.com/736x/9c/2f/21/9c2f2162e444284025779cc4b30b9837.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/43/8b/28/438b28226c26f4011c34568e9fe49737.jpg">
+      <div class="info">
+        <div class="name">B-Cap</div>
+        <div class="price">$120</div>
+         <button onclick="openProduct('B-Cap', 120, 'https://i.pinimg.com/736x/43/8b/28/438b28226c26f4011c34568e9fe49737.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/78/81/79/788179dd4a6aac790fb1bfe07390a33c.jpg">
+      <div class="info">
+        <div class="name">B-Cap</div>
+        <div class="price">$440</div>
+        <button onclick="openProduct('B-Cap', 440, 'https://i.pinimg.com/736x/78/81/79/788179dd4a6aac790fb1bfe07390a33c.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/1200x/f7/31/2b/f7312bb7c47ce655e19d2679d8f6a11d.jpg">
+      <div class="info">
+        <div class="name">LA-Cap</div>
+        <div class="price">$550</div>
+        <button onclick="openProduct('LA-Cap', 550, 'https://i.pinimg.com/1200x/f7/31/2b/f7312bb7c47ce655e19d2679d8f6a11d.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/1200x/ff/bf/ad/ffbfadce9475a6651d1838fa2aeb88f9.jpg">
+      <div class="info">
+        <div class="name">Lakers-Cap</div>
+        <div class="price">$400</div>
+         <button onclick="openProduct('Lakers-Cap', 400, 'https://i.pinimg.com/1200x/ff/bf/ad/ffbfadce9475a6651d1838fa2aeb88f9.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/1200x/6b/37/b2/6b37b28a7293974dfe6d5686cfc669d6.jpg">
+      <div class="info">
+        <div class="name">Carolina-Cap</div>
+        <div class="price">$330</div>
+        <button onclick="openProduct('Carolina-Cap', 330, 'https://i.pinimg.com/1200x/6b/37/b2/6b37b28a7293974dfe6d5686cfc669d6.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/736x/4c/0c/c7/4c0cc78f860c42bc509d701556feeb40.jpg">
+      <div class="info">
+        <div class="name">Chicago Bulls-cap</div>
+        <div class="price">$402</div>
+        <button onclick="openProduct('Chicago Bulls-cap', 402, 'https://i.pinimg.com/736x/4c/0c/c7/4c0cc78f860c42bc509d701556feeb40.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+
+    <div class="shop-card">
+      <img src="https://i.pinimg.com/1200x/4f/a4/80/4fa4800f0bdf46312aaf15de71c6a4e6.jpg">
+      <div class="info">
+        <div class="name">Lakers-Cap</div>
+        <div class="price">$770</div>
+        <button onclick="openProduct('Lakers-Cap', 770, 'https://i.pinimg.com/1200x/4f/a4/80/4fa4800f0bdf46312aaf15de71c6a4e6.jpg')">
+  Add to Cart
+</button>
+      </div>
+    </div>
+      </div>
+
+
+
+<footer class="footer">
+  <div class="container">
+
+    <div class="col">
+      <h2>MyWebsite</h2>
+      <p>We build modern and clean web experiences.</p>
+    </div>
+
+    <div class="col">
+      <h3>Links</h3>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="col">
+      <h3>Support</h3>
+      <a href="#">FAQ</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+
+    <div class="col">
+      <h3>Social</h3>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+    </div>
+
+  </div>
+
+  <div class="bottom">
+    © 2026 MyWebsite. All rights reserved.
+  </div>
+</footer>
+
+
+
+<script>
+
+let current = 0;
+
+const card = document.getElementById("card");
+const bg = document.getElementById("bg");
+const title = document.getElementById("title");
+const sub = document.getElementById("sub");
+
+function animate(){
+
+  let target = window.scrollY;
+  current += (target - current) * 0.06;
+
+  card.style.transform = `
+    translateY(${current * 0.25}px)
+    rotate(${current * 0.015}deg)
+    scale(${1 + current * 0.0008})
+  `;
+
+  bg.style.transform = `
+    translateY(${current * 0.1}px)
+  `;
+
+  title.style.transform = `
+    translateX(${current * 0.4}px)
+  `;
+
+  sub.style.transform = `
+    translateX(${-current * 0.2}px)
+  `;
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+
+function openProduct(name, price, img){
+
+  const product = {
+    name: name,
+    price: price,
+    img: img
+  };
+
+  localStorage.setItem("product", JSON.stringify(product));
+
+  window.location.href = "product.html";
+}
+</script>
+
+</body>
+</html>

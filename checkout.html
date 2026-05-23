@@ -1,0 +1,124 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background: linear-gradient(135deg,#0f172a,#111827);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.box{
+  width:380px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:25px;
+  padding:20px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6);
+}
+
+img{
+  width:100%;
+  border-radius:18px;
+  margin-bottom:10px;
+}
+
+h2{
+  text-align:center;
+  margin:10px 0;
+}
+
+.price{
+  text-align:center;
+  color:#2ecc71;
+  font-size:20px;
+  margin-bottom:20px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:none;
+  border-radius:12px;
+  outline:none;
+  background:#1f2937;
+  color:white;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  border:none;
+  border-radius:14px;
+  background: linear-gradient(135deg,#27ae60,#2ecc71);
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform: scale(1.05);
+  box-shadow:0 10px 30px rgba(46,204,113,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <img id="img">
+  <h2 id="name"></h2>
+  <p id="price"></p>
+
+  <input placeholder="Name">
+  <input placeholder="Address">
+  <input placeholder="Phone">
+
+  <button onclick="pay()">Confirm Payment</button>
+</div>
+
+<script>
+const p = JSON.parse(localStorage.getItem("product"));
+
+document.getElementById("name").innerText = p.name;
+document.getElementById("price").innerText = "$"+p.price;
+document.getElementById("img").src = p.img;
+function pay(){
+
+  const inputs = document.querySelectorAll("input");
+
+  let empty = false;
+
+  inputs.forEach(input => {
+    if(input.value.trim() === ""){
+      empty = true;
+      input.style.border = "2px solid red";
+    }else{
+      input.style.border = "none";
+    }
+  });
+
+  if(empty){
+    alert("⚠️ Please fill all fields before payment!");
+    return;
+  }
+
+  alert("Order confirmed ✅");
+  localStorage.removeItem("product");
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
